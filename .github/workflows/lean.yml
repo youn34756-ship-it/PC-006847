@@ -12,16 +12,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v5
+        id: deps
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-ecdc0539ed49c7aa999367de66d430f580ab53fa
       - uses: leanprover/lean-action@v1
         with:
           auto-config: false
-          use-mathlib-cache: true
+          use-github-cache: false
+          use-mathlib-cache: ${{ steps.deps.outputs.cache-hit != 'true' }}
           build: false
           test: false
           lint: false
+      - uses: actions/cache/save@v5
+        if: steps.deps.outputs.cache-hit != 'true'
+        with:
+          path: .lake
+          key: ${{ steps.deps.outputs.cache-primary-key }}
       - name: Compile every proof module
         run: lake build
       - name: Assemble and check standalone submission
+        shell: bash
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -40,3 +52,35 @@ jobs:
           path: |
             Solution.lean
             verification.log
+      - name: Replay Lean comparator against registered statement
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          # Independently checked against the supplied PC-006847 Challenge.lean.
+          # The benchmark archive is not committed.
+          prefix = Path("Partial.lean").read_text().split("def candidate :")[0]
+          Path("Challenge.lean").write_text(prefix + """
+          end
+          end PhysicsCommons.PC006847
+          open PhysicsCommons.PC006847 in
+          theorem wernerHolevoOneBitMinimum :
+              ∃ p : ℝ, (1 / 23328 : ℝ) < p ∧ IsLeast oneBitSymmetricWeights p := by sorry
+          """)
+          Path("comparator.json").write_text(json.dumps({
+              "challenge_module": "Challenge",
+              "solution_module": "Solution",
+              "theorem_names": ["wernerHolevoOneBitMinimum"],
+              "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+          }))
+          with open("lakefile.toml", "a") as f:
+              f.write('\n[[lean_lib]]\nname = "Challenge"\n\n[[lean_lib]]\nname = "Solution"\n')
+          PY
+          lake comparator --config=comparator.json | tee comparator.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PC-006847-comparator-log
+          path: comparator.log
+          if-no-files-found: ignore
