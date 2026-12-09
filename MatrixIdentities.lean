@@ -81,7 +81,21 @@ def blocks (V : Matrix (Fin 3 × b) (Fin 3 × a) ℂ) :
 def bathLift (T : Matrix a a ℂ) : Matrix (Fin 3 × a) (Fin 3 × a) ℂ :=
   fun i j => if i.1 = j.1 then T i.2 j.2 else 0
 
+/-- Recover every skew block from the three independent blocks. -/
+theorem skewPart_blocks (V : Matrix (Fin 3 × b) (Fin 3 × a) ℂ)
+    (i j : Fin 3) (x : b) (y : a) :
+    skewPart V (i,x) (j,y) =
+      if i = j then 0 else
+      if i = 0 ∧ j = 1 then blocks V x (2,y) else
+      if i = 1 ∧ j = 2 then blocks V x (0,y) else
+      if i = 2 ∧ j = 0 then blocks V x (1,y) else
+      if i = 1 ∧ j = 0 then -blocks V x (2,y) else
+      if i = 2 ∧ j = 1 then -blocks V x (0,y) else -blocks V x (1,y) := by
+  fin_cases i <;> fin_cases j <;> simp [blocks, skewPart, sysTranspose] <;> ring
+
 /-- The Gram identity at the core of the dimension-independent estimate. -/
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 4096 in
 theorem skew_gram_identity (V : Matrix (Fin 3 × b) (Fin 3 × a) ℂ) :
     (skewPart V)ᴴ * skewPart V =
       bathLift (partialTrace ((blocks V)ᴴ * blocks V)) -
@@ -90,12 +104,11 @@ theorem skew_gram_identity (V : Matrix (Fin 3 × b) (Fin 3 × a) ℂ) :
   ext i j
   rcases i with ⟨i,x⟩
   rcases j with ⟨j,y⟩
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.sub_apply,
+    Fintype.sum_prod_type, partialTrace, sysTranspose, bathLift]
+  simp only [Fin.sum_univ_three, skewPart_blocks]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.sub_apply,
-      Fintype.sum_prod_type, Fin.sum_univ_succ, partialTrace, sysTranspose,
-      bathLift, blocks, skewPart, Finset.sum_add_distrib, Finset.sum_sub_distrib,
-      Finset.sum_neg_distrib, sub_div, star_sub, star_div, sub_mul, mul_sub] <;>
-    ring
+    simp [Finset.sum_neg_distrib, star_neg] <;> abel
 
 #print axioms partialTrace_mul_sysTranspose
 #print axioms trace_mul_sysTranspose
