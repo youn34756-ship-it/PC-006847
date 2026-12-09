@@ -57,27 +57,37 @@ theorem symmetricWeight_complement {m : ℕ} (V : OneBitDilation m) (hm : 0 < m)
     (hV : Vᴴ*V=1) :
     symmetricWeight V = 1-trR ((skewPart V)ᴴ*skewPart V)/(3*(m:ℝ)) := by
   let S : OneBitDilation m := (1/2 : ℝ) • (V+sysTranspose V)
+  have hentry (i j : Fin 3) (b : Fin (2*m)) (a : Fin m) :
+      S (i,b) (j,a) = (V (i,b) (j,a) + V (j,b) (i,a))/2 := by
+    simp [S,sysTranspose,Complex.real_smul]
+    ring
+  have hnormEntry (z : ℂ) : (star z * z).re = Complex.normSq z := by
+    rw [Complex.star_def, ← Complex.normSq_eq_conj_mul_self, Complex.ofReal_re]
+  have hsumRe {ι : Type*} (s : Finset ι) (f : ι → ℂ) :
+      (∑ i ∈ s, f i).re = ∑ i ∈ s, (f i).re := by
+    change Complex.reLm (∑ i ∈ s, f i) = ∑ i ∈ s, Complex.reLm (f i)
+    exact map_sum Complex.reLm f s
   have hsum : symmetricWeight V = trR (Sᴴ*S)/(3*(m:ℝ)) := by
     unfold symmetricWeight trR
     congr 1
     simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
-      Fintype.sum_prod_type, Complex.sum_re]
-    simp only [S,Matrix.smul_apply,Matrix.add_apply,Complex.real_smul,sysTranspose,
-      Complex.star_def,Complex.mul_re,Complex.conj_re,Complex.conj_im,Complex.normSq_apply]
-    simp only [Complex.div_re,Complex.div_im,Complex.add_re,Complex.add_im,
-      Complex.ofNat_re,Complex.ofNat_im,Complex.normSq_ofNat]
-    rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro i _
-    rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro j _
-    rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro b _
-    apply Finset.sum_congr rfl
-    intro a _
-    ring
+      Fintype.sum_prod_type, hsumRe, starRingEnd_apply, hnormEntry, hentry]
+    let f (i j : Fin 3) (b : Fin (2*m)) (a : Fin m) :=
+      Complex.normSq ((V (i,b) (j,a) + V (j,b) (i,a))/2)
+    change (∑ i, ∑ j, ∑ b, ∑ a, f i j b a) =
+      ∑ j, ∑ a, ∑ i, ∑ b, f i j b a
+    calc
+      _ = ∑ j, ∑ i, ∑ b, ∑ a, f i j b a := Finset.sum_comm
+      _ = ∑ j, ∑ i, ∑ a, ∑ b, f i j b a := by
+        apply Finset.sum_congr rfl
+        intro j _
+        apply Finset.sum_congr rfl
+        intro i _
+        exact Finset.sum_comm
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro j _
+        exact Finset.sum_comm
   have hnorm : trR ((sysTranspose V)ᴴ * sysTranspose V) = trR (Vᴴ*V) := by
     rw [sysTranspose_adjoint,trR,trace_mul_sysTranspose]
     rfl
@@ -176,9 +186,12 @@ theorem projection_psd {m : ℕ} (Q : SysBath m) (hQ : Q.IsHermitian)
 
 theorem complement_projection_psd {m : ℕ} (Q : SysBath m) (hQ : Q.IsHermitian)
     (hQ2 : Q*Q=Q) : (1-Q).PosSemidef := by
-  have h := Matrix.posSemidef_conjTranspose_mul_self (1-Q)
-  rwa [Matrix.conjTranspose_sub,Matrix.conjTranspose_one,hQ.eq,
-    Matrix.sub_mul,Matrix.mul_sub,one_mul,mul_one,hQ2,sub_self,sub_zero] at h
+  have he : (1-Q)ᴴ*(1-Q) = 1-Q := by
+    rw [Matrix.conjTranspose_sub,Matrix.conjTranspose_one,hQ.eq]
+    calc
+      _ = 1-Q-Q+Q*Q := by noncomm_ring
+      _ = _ := by rw [hQ2]; abel
+  simpa only [he] using Matrix.posSemidef_conjTranspose_mul_self (1-Q)
 
 theorem bath_bounds {m : ℕ} (Q : SysBath m) (hQ : Q.IsHermitian)
     (hQ2 : Q*Q=Q) : (partialTrace Q).PosSemidef ∧
