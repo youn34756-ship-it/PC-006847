@@ -74,10 +74,61 @@ theorem summed_tangent {m : ℕ} (r : Fin m → ℝ) (c : ℝ)
     _ ≤ ∑ a : Fin m, (1/(1-c) + c*(r a-1)/(1-c)^2) :=
       Finset.sum_le_sum (fun a _ => tangent_bound c (r a) hc hc' (hr a).1 (hr a).2)
     _ = (m : ℝ)/(1-c) := by
-      simp only [Finset.sum_add_distrib, Finset.sum_div, ← Finset.mul_sum,
-        Finset.sum_sub_distrib, hs, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-        nsmul_eq_mul, mul_one, sub_self, mul_zero, zero_div, add_zero]
-      ring
+      have hz : (∑ a : Fin m, (r a - 1)) = 0 := by
+        rw [Finset.sum_sub_distrib, hs]
+        simp
+      calc
+        _ = (∑ a : Fin m, (1/(1-c) : ℝ)) +
+              ∑ a : Fin m, (c/(1-c)^2)*(r a-1) := by
+          rw [Finset.sum_add_distrib]
+          congr 1
+          apply Finset.sum_congr rfl
+          intro a _
+          ring
+        _ = _ := by
+          rw [← Finset.mul_sum, hz]
+          simp <;> ring
+
+/- The scalar completion of the square used on each real/imaginary
+   coordinate of the Hilbert--Schmidt estimate. -/
+theorem weighted_square (b t x y : ℝ) (hb : 0 < b) :
+    -b*y^2 - 2*t*x*y ≤ t^2*x^2/b := by
+  apply (le_div_iff₀ hb).2
+  nlinarith [sq_nonneg (b*y+t*x)]
+
+theorem cstar_value :
+    1/(1-cstar) + 2/(1+cstar) = 3/2 + Real.sqrt 2 := by
+  obtain ⟨hc,hc'⟩ := cstar_bounds
+  have h₁ : 1-cstar ≠ 0 := by linarith
+  have h₂ : 1+cstar ≠ 0 := by linarith
+  have ha : 1/(1-cstar) = (1+Real.sqrt 2)/2 := by
+    apply (div_eq_iff h₁).2
+    unfold cstar
+    nlinarith [sqrt_two_sq]
+  have hb : 2/(1+cstar) = 1+Real.sqrt 2/2 := by
+    apply (div_eq_iff h₂).2
+    unfold cstar
+    nlinarith [sqrt_two_sq]
+  rw [ha,hb]
+  ring
+
+/-- Scalar part of the uniform estimate; the matrix-to-scalar
+    reduction is not assumed to have been formalized. -/
+theorem scalar_global_bound {m : ℕ} (a c : ℝ) (r : Fin m → ℝ)
+    (hc : 0 < c) (hc' : c < 1/3)
+    (hr : ∀ j, 0 ≤ r j ∧ r j ≤ 3)
+    (hs : ∑ j, r j = (m : ℝ))
+    (ha : a ≤ 3*(m:ℝ)/(1+c)+2*c*m/(1+c)^2+
+      (4*c^2/(1+c)^2)*(∑ j, (1-(r j-1)^2/4)/(1-c*r j))) :
+    a ≤ (m:ℝ)*(1/(1-c)+2/(1+c)) := by
+  have h₁ : 1-c ≠ 0 := by linarith
+  have h₂ : 1+c ≠ 0 := by linarith
+  have h := mul_le_mul_of_nonneg_left (summed_tangent r c hc hc' hr hs)
+    (show 0 ≤ 4*c^2/(1+c)^2 by positivity)
+  calc
+    _ ≤ 3*(m:ℝ)/(1+c)+2*c*m/(1+c)^2+
+        (4*c^2/(1+c)^2)*((m:ℝ)/(1-c)) := by linarith
+    _ = _ := by field_simp [h₁,h₂] <;> ring
 
 def realWitness (i : Fin 3 × Fin 2) (j : Fin 3 × Fin 1) : ℝ :=
   if i.1 = 0 ∧ i.2 = 1 ∧ j.1 = 2 then -Real.sqrt 2 / 2
@@ -101,9 +152,13 @@ theorem explicitWitness_isometry : explicitWitnessᴴ * explicitWitness = 1 := b
   apply Matrix.ext
   intro i j
   rw [Matrix.mul_apply]
-  simp only [Matrix.conjTranspose_apply, explicitWitness, Complex.star_def,
-    Complex.conj_ofReal, ← Complex.ofReal_mul, ← Complex.ofReal_sum, realWitness_inner]
-  by_cases h : i = j <;> simp [Matrix.one_apply, h]
+  calc
+    _ = ((∑ k : Fin 3 × Fin 2, realWitness k i * realWitness k j : ℝ) : ℂ) := by
+      simp only [Matrix.conjTranspose_apply, explicitWitness, Complex.star_def,
+        Complex.conj_ofReal, Complex.ofReal_sum, Complex.ofReal_mul]
+    _ = _ := by
+      rw [realWitness_inner]
+      by_cases h : i = j <;> simp [Matrix.one_apply, h]
 
 private theorem normSq_avg_real (x y : ℝ) :
     Complex.normSq (((x : ℂ) + (y : ℂ)) / 2) = ((x+y)/2)^2 := by
