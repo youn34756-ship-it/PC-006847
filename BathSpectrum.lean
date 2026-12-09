@@ -85,7 +85,8 @@ theorem bath_spectral_certificate {m : ℕ} (R : Bath m) (hR : R.PosSemidef)
   have hU' : U*Uᴴ=1 := Unitary.coe_mul_star_self hR.isHermitian.eigenvectorUnitary
   have hspec : R = uConj U D := by
     change R = U*D*star U
-    simpa only [conjStarAlgAut_apply,U,D,r,Function.comp_def] using hR.isHermitian.spectral_theorem
+    simpa only [conjStarAlgAut_apply,U,D,r,Function.comp_def,
+      RCLike.ofReal_eq_complex_ofReal] using hR.isHermitian.spectral_theorem
   have hDiagUpper : ((3 : ℝ) • (1 : Bath m)-D).PosSemidef := by
     have hh := hR3.conjTranspose_mul_mul_same U
     have he : Uᴴ*((3 : ℝ) • (1 : Bath m)-R)*U = (3 : ℝ) • (1 : Bath m)-D := by
