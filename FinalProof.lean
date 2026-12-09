@@ -9,7 +9,7 @@ noncomputable section
 
 set_option maxHeartbeats 2000000 in
 theorem uniform_symmetric_bound (m : ℕ) (V : OneBitDilation m)
-    (hm : 0<m) (hV : Vᴴ*V=1) : candidate ≤ symmetricWeight V := by
+    (hm : 0 < m) (hV : Vᴴ*V=1) : candidate ≤ symmetricWeight V := by
   classical
   obtain ⟨Q,hQ,hQ2,hQt,hGQ⟩ := exists_kernel_projector (blocks V)
   let R := partialTrace Q
@@ -18,11 +18,11 @@ theorem uniform_symmetric_bound (m : ℕ) (V : OneBitDilation m)
   let A := skewPart V
   let c := cstar
   obtain ⟨hc,hc'⟩ := cstar_bounds
-  change 0<c at hc
-  change c<1/3 at hc'
+  change 0 < c at hc
+  change c < 1/3 at hc'
   let s := 1/(1+c)
   have hk : 0 < 1+c := by linarith
-  have hcs : s*(1+c)=1 := by dsimp [s]; field_simp
+  have hcs : s*(1+c)=1 := by dsimp [s]; field_simp [ne_of_gt hk]
   let D : SysBath m := 1+(2*c) • H
   let T := bathLift (1-c • R)
   let Z := A-s • V
@@ -67,7 +67,7 @@ theorem uniform_symmetric_bound (m : ℕ) (V : OneBitDilation m)
       (4*c^2/(1+c)^2)*(∑ j, (1-(r j-1)^2/4)/(1-c*r j)) := by
     calc
       _ ≤ _ := hmain
-      _ = _ := by dsimp [s]; ring
+      _ = _ := by dsimp [s]; field_simp [ne_of_gt hk] <;> ring
   have hfinal := scalar_global_bound (trR (Aᴴ*A)) c r hc hc' hr hrs hscalar
   change trR (Aᴴ*A) ≤ (m:ℝ)*(1/(1-cstar)+2/(1+cstar)) at hfinal
   rw [cstar_value] at hfinal
@@ -75,7 +75,7 @@ theorem uniform_symmetric_bound (m : ℕ) (V : OneBitDilation m)
   change candidate ≤ 1-trR (Aᴴ*A)/(3*(m:ℝ))
   have hm' : 0 < (m:ℝ) := by exact_mod_cast hm
   have hratio : trR (Aᴴ*A)/(3*(m:ℝ)) ≤ (3/2+Real.sqrt 2)/3 := by
-    apply (div_le_iff₀ (show 0<3*(m:ℝ) by positivity)).2
+    apply (div_le_iff₀ (show 0 < 3*(m:ℝ) by positivity)).2
     linarith [hfinal]
   unfold candidate
   linarith
