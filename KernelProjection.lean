@@ -1,6 +1,6 @@
 import Mathlib
 
-open scoped BigOperators Matrix
+open scoped BigOperators Matrix ComplexOrder
 open Unitary
 
 namespace PhysicsCommons.PC006847
@@ -62,6 +62,7 @@ theorem exists_kernel_projector {m : ℕ}
   have htrace : E.trace = (m : ℂ) := by
     simp [E, Matrix.trace_diagonal, Finset.sum_boole, hJcard]
   have hspec : G = U * L * Uᴴ := by
+    change G = U * L * star U
     simpa only [conjStarAlgAut_apply, U, L, Function.comp_def] using hG.spectral_theorem
   let Q := U * E * Uᴴ
   have hQ : Q.IsHermitian := by
@@ -71,7 +72,7 @@ theorem exists_kernel_projector {m : ℕ}
   · dsimp [Q]
     calc
       U * E * Uᴴ * (U * E * Uᴴ) = U * E * (Uᴴ * U) * E * Uᴴ := by noncomm_ring
-      _ = U * E * Uᴴ := by rw [hU, mul_one, ← mul_assoc U E E, hE2]
+      _ = U * E * Uᴴ := by rw [hU, mul_one, mul_assoc U E E, hE2]
   · dsimp [Q]
     rw [Matrix.trace_mul_cycle, hU, one_mul, htrace]
   · change G * Q = 0
