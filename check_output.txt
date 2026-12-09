@@ -1,0 +1,406 @@
+Independent Lake comparator replay (not the official Python-wrapper JSON verdict).
+Source: https://github.com/youn34756-ship-it/PC-006847/actions/runs/48380493736
+Job: 148576881769; exit code 0; conclusion success.
+Full comparator output below, with GitHub timestamps retained. Challenge's placeholder sorry is expected and is not a solution dependency.
+
+2026-12-09T19:01:54.1268339Z Resolving dependencies
+2026-12-09T19:02:02.1440425Z Building Challenge
+2026-12-09T19:02:02.1441074Z ⚠ [9047/9048] Built Challenge (4.3s)
+2026-12-09T19:02:02.1441907Z warning: Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-09T19:02:02.1442720Z warning: Challenge.lean:27:8: declaration uses `sorry`
+2026-12-09T19:02:02.1540002Z Build completed successfully (9048 jobs).
+2026-12-09T19:02:07.5138516Z Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, wernerHolevoOneBitMinimum, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+2026-12-09T19:02:07.5140578Z Building Solution
+2026-12-09T19:02:27.8485080Z ⚠ [9047/9048] Built Solution (16s)
+2026-12-09T19:02:27.8486090Z warning: Solution.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+2026-12-09T19:02:27.8486960Z warning: Solution.lean:54:5: Variable name `hr` is not explicitly referenced.
+2026-12-09T19:02:27.8487336Z 
+2026-12-09T19:02:27.8487829Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-09T19:02:27.8488277Z   [apply] _hr
+2026-12-09T19:02:27.8488385Z 
+2026-12-09T19:02:27.8488572Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-09T19:02:27.8488996Z warning: Solution.lean:59:40: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-09T19:02:27.8489235Z 
+2026-12-09T19:02:27.8489416Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-09T19:02:27.8490169Z warning: Solution.lean:59:40: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+2026-12-09T19:02:27.8490449Z 
+2026-12-09T19:02:27.8490618Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-09T19:02:27.8491018Z warning: Solution.lean:92:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-09T19:02:27.8491249Z 
+2026-12-09T19:02:27.8491421Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-09T19:02:27.8491861Z warning: Solution.lean:92:15: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+2026-12-09T19:02:27.8492139Z 
+2026-12-09T19:02:27.8492298Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-09T19:02:27.8492848Z warning: Solution.lean:133:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-09T19:02:27.8493075Z 
+2026-12-09T19:02:27.8493254Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-09T19:02:27.8493704Z warning: Solution.lean:133:35: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+2026-12-09T19:02:27.8494239Z 
+2026-12-09T19:02:27.8494480Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-09T19:02:27.8495150Z warning: Solution.lean:150:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-09T19:02:27.8495503Z 
+2026-12-09T19:02:27.8495740Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-09T19:02:27.8496326Z warning: Solution.lean:150:69: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+2026-12-09T19:02:27.8496706Z 
+2026-12-09T19:02:27.8496917Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-09T19:02:27.8497424Z warning: Solution.lean:174:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-09T19:02:27.8497741Z 
+2026-12-09T19:02:27.8497972Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-09T19:02:27.8498548Z warning: Solution.lean:174:55: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+2026-12-09T19:02:27.8498906Z 
+2026-12-09T19:02:27.8499113Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-09T19:02:27.8499812Z info: Solution.lean:190:0: 'PhysicsCommons.PC006847.candidate_beats_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T19:02:27.8500661Z info: Solution.lean:191:0: 'PhysicsCommons.PC006847.candidate_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T19:02:27.8501517Z info: Solution.lean:192:0: 'PhysicsCommons.PC006847.minimum_of_uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T19:02:27.8502512Z warning: Solution.lean:215:8: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.sysTranspose_involutive`:
+2026-12-09T19:02:27.8503188Z   [Fintype a]
+2026-12-09T19:02:27.8503391Z   [Fintype b]
+2026-12-09T19:02:27.8503971Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8504524Z   omit [Fintype a] [Fintype b] in theorem ...
+2026-12-09T19:02:27.8504731Z 
+2026-12-09T19:02:27.8504950Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8505775Z warning: Solution.lean:221:8: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.partialTrace_sysTranspose`:
+2026-12-09T19:02:27.8506450Z   [Fintype a]
+2026-12-09T19:02:27.8506657Z   [Fintype b]
+2026-12-09T19:02:27.8507102Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8507626Z   omit [Fintype a] [Fintype b] in theorem ...
+2026-12-09T19:02:27.8507827Z 
+2026-12-09T19:02:27.8508047Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8509064Z warning: Solution.lean:227:0: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.partialTrace_mul_sysTranspose`:
+2026-12-09T19:02:27.8509755Z   [Fintype a]
+2026-12-09T19:02:27.8509945Z   [Fintype c]
+2026-12-09T19:02:27.8510378Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8510896Z   omit [Fintype a] [Fintype c] in theorem ...
+2026-12-09T19:02:27.8511086Z 
+2026-12-09T19:02:27.8511292Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8512041Z warning: Solution.lean:257:0: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.skewPart_anti`:
+2026-12-09T19:02:27.8512809Z   [Fintype a]
+2026-12-09T19:02:27.8512997Z   [Fintype b]
+2026-12-09T19:02:27.8513438Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8522956Z   omit [Fintype a] [Fintype b] in theorem ...
+2026-12-09T19:02:27.8523172Z 
+2026-12-09T19:02:27.8523394Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8524348Z warning: Solution.lean:263:0: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.skewPart_diag`:
+2026-12-09T19:02:27.8524986Z   [Fintype a]
+2026-12-09T19:02:27.8525183Z   [Fintype b]
+2026-12-09T19:02:27.8525623Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8526158Z   omit [Fintype a] [Fintype b] in theorem ...
+2026-12-09T19:02:27.8526365Z 
+2026-12-09T19:02:27.8526592Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8527365Z warning: Solution.lean:280:0: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.skewPart_blocks`:
+2026-12-09T19:02:27.8527989Z   [Fintype a]
+2026-12-09T19:02:27.8528185Z   [Fintype b]
+2026-12-09T19:02:27.8528631Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8529147Z   omit [Fintype a] [Fintype b] in theorem ...
+2026-12-09T19:02:27.8529341Z 
+2026-12-09T19:02:27.8529560Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8530314Z warning: Solution.lean:324:0: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.fromBlocks_gram`:
+2026-12-09T19:02:27.8530936Z   [Fintype a]
+2026-12-09T19:02:27.8531373Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8531890Z   omit [Fintype a] in theorem ...
+2026-12-09T19:02:27.8532067Z 
+2026-12-09T19:02:27.8532329Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8532802Z warning: Solution.lean:334:56: This simp argument is unused:
+2026-12-09T19:02:27.8533122Z   star_neg
+2026-12-09T19:02:27.8533238Z 
+2026-12-09T19:02:27.8533351Z Hint: Omit it from the simp argument list.
+2026-12-09T19:02:27.8533966Z   [apply] simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.sub_apply, Fintype.sum_prod_type,
+2026-12-09T19:02:27.8534636Z     Fin.sum_univ_three, partialTrace, sysTranspose, bathLift, skewFromBlocks, Finset.sum_neg_distrib]
+2026-12-09T19:02:27.8535005Z 
+2026-12-09T19:02:27.8535226Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T19:02:27.8535977Z warning: Solution.lean:340:8: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.bathLift_one`:
+2026-12-09T19:02:27.8536596Z   [Fintype a]
+2026-12-09T19:02:27.8537030Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8537779Z   omit [Fintype a] in theorem ...
+2026-12-09T19:02:27.8537950Z 
+2026-12-09T19:02:27.8538170Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8538926Z warning: Solution.lean:347:8: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.bathLift_add`:
+2026-12-09T19:02:27.8539533Z   [Fintype a]
+2026-12-09T19:02:27.8539727Z   [DecidableEq a]
+2026-12-09T19:02:27.8540179Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8540706Z   omit [Fintype a] [DecidableEq a] in theorem ...
+2026-12-09T19:02:27.8540919Z 
+2026-12-09T19:02:27.8541277Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8542018Z warning: Solution.lean:352:8: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.bathLift_sub`:
+2026-12-09T19:02:27.8542630Z   [Fintype a]
+2026-12-09T19:02:27.8542832Z   [DecidableEq a]
+2026-12-09T19:02:27.8543276Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8543966Z   omit [Fintype a] [DecidableEq a] in theorem ...
+2026-12-09T19:02:27.8544228Z 
+2026-12-09T19:02:27.8544484Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8545081Z warning: Solution.lean:357:8: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.bathLift_smul`:
+2026-12-09T19:02:27.8545559Z   [Fintype a]
+2026-12-09T19:02:27.8545732Z   [DecidableEq a]
+2026-12-09T19:02:27.8546105Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8546528Z   omit [Fintype a] [DecidableEq a] in theorem ...
+2026-12-09T19:02:27.8546694Z 
+2026-12-09T19:02:27.8546873Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8547458Z warning: Solution.lean:362:8: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.bathLift_adjoint`:
+2026-12-09T19:02:27.8547942Z   [Fintype a]
+2026-12-09T19:02:27.8548119Z   [DecidableEq a]
+2026-12-09T19:02:27.8548475Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8548906Z   omit [Fintype a] [DecidableEq a] in theorem ...
+2026-12-09T19:02:27.8549067Z 
+2026-12-09T19:02:27.8549243Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8549815Z warning: Solution.lean:369:8: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.bathLift_mul`:
+2026-12-09T19:02:27.8550323Z   [DecidableEq a]
+2026-12-09T19:02:27.8550674Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8551077Z   omit [DecidableEq a] in theorem ...
+2026-12-09T19:02:27.8551226Z 
+2026-12-09T19:02:27.8551394Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8551756Z warning: Solution.lean:376:58: This simp argument is unused:
+2026-12-09T19:02:27.8552018Z   Fin.sum_univ_three
+2026-12-09T19:02:27.8552132Z 
+2026-12-09T19:02:27.8552230Z Hint: Omit it from the simp argument list.
+2026-12-09T19:02:27.8552528Z   [apply] simp [Matrix.mul_apply, bathLift, Fintype.sum_prod_type]
+2026-12-09T19:02:27.8552729Z 
+2026-12-09T19:02:27.8552898Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T19:02:27.8553479Z warning: Solution.lean:378:8: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.partialTrace_add`:
+2026-12-09T19:02:27.8554155Z   [Fintype a]
+2026-12-09T19:02:27.8554325Z   [DecidableEq a]
+2026-12-09T19:02:27.8554813Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8555248Z   omit [Fintype a] [DecidableEq a] in theorem ...
+2026-12-09T19:02:27.8555411Z 
+2026-12-09T19:02:27.8555586Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8556184Z warning: Solution.lean:383:8: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.partialTrace_sub`:
+2026-12-09T19:02:27.8556663Z   [Fintype a]
+2026-12-09T19:02:27.8556827Z   [DecidableEq a]
+2026-12-09T19:02:27.8557179Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8557700Z   omit [Fintype a] [DecidableEq a] in theorem ...
+2026-12-09T19:02:27.8557860Z 
+2026-12-09T19:02:27.8558028Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8558612Z warning: Solution.lean:388:8: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.partialTrace_smul`:
+2026-12-09T19:02:27.8559090Z   [Fintype a]
+2026-12-09T19:02:27.8559256Z   [DecidableEq a]
+2026-12-09T19:02:27.8559604Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8560021Z   omit [Fintype a] [DecidableEq a] in theorem ...
+2026-12-09T19:02:27.8560178Z 
+2026-12-09T19:02:27.8560349Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8560943Z warning: Solution.lean:393:8: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.partialTrace_bathLift`:
+2026-12-09T19:02:27.8561453Z   [Fintype a]
+2026-12-09T19:02:27.8561616Z   [DecidableEq a]
+2026-12-09T19:02:27.8561963Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8562370Z   omit [Fintype a] [DecidableEq a] in theorem ...
+2026-12-09T19:02:27.8562530Z 
+2026-12-09T19:02:27.8562689Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8563052Z warning: Solution.lean:396:30: This simp argument is unused:
+2026-12-09T19:02:27.8563310Z   Fin.sum_univ_three
+2026-12-09T19:02:27.8563421Z 
+2026-12-09T19:02:27.8563514Z Hint: Omit it from the simp argument list.
+2026-12-09T19:02:27.8563752Z   [apply] simp [partialTrace, bathLift]
+2026-12-09T19:02:27.8564116Z 
+2026-12-09T19:02:27.8564298Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T19:02:27.8564664Z warning: Solution.lean:396:54: this tactic is never executed
+2026-12-09T19:02:27.8564861Z 
+2026-12-09T19:02:27.8565023Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-09T19:02:27.8565467Z warning: Solution.lean:396:50: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+2026-12-09T19:02:27.8565742Z 
+2026-12-09T19:02:27.8565906Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-09T19:02:27.8566285Z warning: Solution.lean:396:54: Unused tactic linter: `ring` does nothing.
+2026-12-09T19:02:27.8566498Z 
+2026-12-09T19:02:27.8566655Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-09T19:02:27.8567248Z warning: Solution.lean:402:0: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.partialTrace_mul_bathLift`:
+2026-12-09T19:02:27.8567760Z   [DecidableEq a]
+2026-12-09T19:02:27.8568109Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8568517Z   omit [DecidableEq a] in theorem ...
+2026-12-09T19:02:27.8568655Z 
+2026-12-09T19:02:27.8568824Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8569570Z warning: Solution.lean:410:0: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.partialTrace_bathLift_mul`:
+2026-12-09T19:02:27.8570093Z   [DecidableEq a]
+2026-12-09T19:02:27.8570444Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8570849Z   omit [DecidableEq a] in theorem ...
+2026-12-09T19:02:27.8570994Z 
+2026-12-09T19:02:27.8571158Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8571768Z warning: Solution.lean:428:0: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.partialTrace_posSemidef`:
+2026-12-09T19:02:27.8572268Z   [Fintype a]
+2026-12-09T19:02:27.8572609Z   [DecidableEq a]
+2026-12-09T19:02:27.8572958Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8573365Z   omit [Fintype a] [DecidableEq a] in theorem ...
+2026-12-09T19:02:27.8573534Z 
+2026-12-09T19:02:27.8573709Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8574523Z warning: Solution.lean:438:0: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.MatrixIdentities.reduction_of_projection`:
+2026-12-09T19:02:27.8575019Z   [DecidableEq a]
+2026-12-09T19:02:27.8575359Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8575750Z   omit [DecidableEq a] in theorem ...
+2026-12-09T19:02:27.8575891Z 
+2026-12-09T19:02:27.8576059Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8576645Z info: Solution.lean:448:0: 'PhysicsCommons.PC006847.MatrixIdentities.fromBlocks_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T19:02:27.8577352Z info: Solution.lean:449:0: 'PhysicsCommons.PC006847.MatrixIdentities.partialTrace_bathLift_mul' depends on axioms: [propext,
+2026-12-09T19:02:27.8577786Z  Classical.choice,
+2026-12-09T19:02:27.8577964Z  Quot.sound]
+2026-12-09T19:02:27.8578355Z info: Solution.lean:450:0: 'PhysicsCommons.PC006847.MatrixIdentities.reduction_of_projection' depends on axioms: [propext,
+2026-12-09T19:02:27.8578770Z  Classical.choice,
+2026-12-09T19:02:27.8578943Z  Quot.sound]
+2026-12-09T19:02:27.8579334Z info: Solution.lean:452:0: 'PhysicsCommons.PC006847.MatrixIdentities.partialTrace_mul_sysTranspose' depends on axioms: [propext,
+2026-12-09T19:02:27.8579765Z  Classical.choice,
+2026-12-09T19:02:27.8579930Z  Quot.sound]
+2026-12-09T19:02:27.8580292Z info: Solution.lean:453:0: 'PhysicsCommons.PC006847.MatrixIdentities.trace_mul_sysTranspose' depends on axioms: [propext,
+2026-12-09T19:02:27.8580713Z  Classical.choice,
+2026-12-09T19:02:27.8580874Z  Quot.sound]
+2026-12-09T19:02:27.8581304Z info: Solution.lean:454:0: 'PhysicsCommons.PC006847.MatrixIdentities.skew_gram_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T19:02:27.8582044Z warning: Solution.lean:468:8: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.TraceEstimate.trR_add`:
+2026-12-09T19:02:27.8582507Z   [DecidableEq n]
+2026-12-09T19:02:27.8582875Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8583279Z   omit [DecidableEq n] in theorem ...
+2026-12-09T19:02:27.8583425Z 
+2026-12-09T19:02:27.8583598Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8584475Z warning: Solution.lean:471:8: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.TraceEstimate.trR_sub`:
+2026-12-09T19:02:27.8584931Z   [DecidableEq n]
+2026-12-09T19:02:27.8585294Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8585697Z   omit [DecidableEq n] in theorem ...
+2026-12-09T19:02:27.8585845Z 
+2026-12-09T19:02:27.8586136Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8586693Z warning: Solution.lean:474:8: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.TraceEstimate.trR_smul`:
+2026-12-09T19:02:27.8587141Z   [DecidableEq n]
+2026-12-09T19:02:27.8587500Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8587901Z   omit [DecidableEq n] in theorem ...
+2026-12-09T19:02:27.8588045Z 
+2026-12-09T19:02:27.8588219Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8588761Z warning: Solution.lean:481:8: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.TraceEstimate.trR_zero`:
+2026-12-09T19:02:27.8589308Z   [DecidableEq n]
+2026-12-09T19:02:27.8589659Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8590057Z   omit [DecidableEq n] in theorem ...
+2026-12-09T19:02:27.8590201Z 
+2026-12-09T19:02:27.8590370Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8590915Z warning: Solution.lean:484:8: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.TraceEstimate.trR_adjoint`:
+2026-12-09T19:02:27.8591368Z   [DecidableEq n]
+2026-12-09T19:02:27.8591710Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8592097Z   omit [DecidableEq n] in theorem ...
+2026-12-09T19:02:27.8592239Z 
+2026-12-09T19:02:27.8592403Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8592763Z warning: Solution.lean:485:64: This simp argument is unused:
+2026-12-09T19:02:27.8593033Z   Complex.star_def
+2026-12-09T19:02:27.8593133Z 
+2026-12-09T19:02:27.8593231Z Hint: Omit it from the simp argument list.
+2026-12-09T19:02:27.8593491Z   [apply] simp [trR, Matrix.trace_conjTranspose]
+2026-12-09T19:02:27.8593709Z 
+2026-12-09T19:02:27.8594070Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T19:02:27.8595020Z warning: Solution.lean:487:0: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.TraceEstimate.trR_mul_comm`:
+2026-12-09T19:02:27.8595765Z   [DecidableEq n]
+2026-12-09T19:02:27.8596272Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8596879Z   omit [DecidableEq n] in theorem ...
+2026-12-09T19:02:27.8597087Z 
+2026-12-09T19:02:27.8597341Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8598134Z warning: Solution.lean:498:0: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.TraceEstimate.trR_psd_nonneg`:
+2026-12-09T19:02:27.8598777Z   [DecidableEq n]
+2026-12-09T19:02:27.8599260Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8599815Z   omit [DecidableEq n] in theorem ...
+2026-12-09T19:02:27.8600005Z 
+2026-12-09T19:02:27.8600244Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8601042Z warning: Solution.lean:501:0: automatically included section variable(s) unused in theorem `PhysicsCommons.PC006847.TraceEstimate.trR_weighted_nonneg`:
+2026-12-09T19:02:27.8601705Z   [DecidableEq n]
+2026-12-09T19:02:27.8602173Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-09T19:02:27.8602723Z   omit [DecidableEq n] in theorem ...
+2026-12-09T19:02:27.8602903Z 
+2026-12-09T19:02:27.8603134Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-09T19:02:27.8603621Z warning: Solution.lean:563:49: This simp argument is unused:
+2026-12-09T19:02:27.8604445Z   Matrix.mul_add
+2026-12-09T19:02:27.8604607Z 
+2026-12-09T19:02:27.8604741Z Hint: Omit it from the simp argument list.
+2026-12-09T19:02:27.8605433Z   [apply] simp only [Matrix.conjTranspose_sub, Matrix.conjTranspose_smul, star_trivial, Matrix.sub_mul, Matrix.mul_sub,
+2026-12-09T19:02:27.8606366Z     Matrix.add_mul, Matrix.smul_mul, Matrix.mul_smul, one_mul, trR_add, trR_sub, trR_smul, hV, trR_one, mul_one, hzero]
+2026-12-09T19:02:27.8606870Z 
+2026-12-09T19:02:27.8607137Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T19:02:27.8607968Z info: Solution.lean:571:0: 'PhysicsCommons.PC006847.TraceEstimate.weighted_matrix_square' depends on axioms: [propext,
+2026-12-09T19:02:27.8608784Z  Classical.choice,
+2026-12-09T19:02:27.8609048Z  Quot.sound]
+2026-12-09T19:02:27.8609624Z info: Solution.lean:572:0: 'PhysicsCommons.PC006847.TraceEstimate.shifted_trace_identity' depends on axioms: [propext,
+2026-12-09T19:02:27.8610283Z  Classical.choice,
+2026-12-09T19:02:27.8610540Z  Quot.sound]
+2026-12-09T19:02:27.8610858Z warning: Solution.lean:638:36: This simp argument is unused:
+2026-12-09T19:02:27.8611259Z   Finset.sum_boole
+2026-12-09T19:02:27.8611403Z 
+2026-12-09T19:02:27.8611542Z Hint: Omit it from the simp argument list.
+2026-12-09T19:02:27.8611921Z   [apply] simp [E, Matrix.trace_diagonal, hJcard]
+2026-12-09T19:02:27.8612187Z 
+2026-12-09T19:02:27.8612459Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T19:02:27.8613328Z info: Solution.lean:661:0: 'PhysicsCommons.PC006847.exists_kernel_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T19:02:27.8614295Z warning: Solution.lean:736:37: This simp argument is unused:
+2026-12-09T19:02:27.8614692Z   starRingEnd_apply
+2026-12-09T19:02:27.8614844Z 
+2026-12-09T19:02:27.8614982Z Hint: Omit it from the simp argument list.
+2026-12-09T19:02:27.8615626Z   [apply] simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply, Fintype.sum_prod_type,
+2026-12-09T19:02:27.8616242Z     hsumRe, hnormEntry, hentry]
+2026-12-09T19:02:27.8616445Z 
+2026-12-09T19:02:27.8616707Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T19:02:27.8617528Z info: Solution.lean:872:0: 'PhysicsCommons.PC006847.dualH_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T19:02:27.8618619Z info: Solution.lean:873:0: 'PhysicsCommons.PC006847.dualK_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T19:02:27.8619738Z info: Solution.lean:874:0: 'PhysicsCommons.PC006847.symmetricWeight_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T19:02:27.8620953Z info: Solution.lean:875:0: 'PhysicsCommons.PC006847.dual_difference_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T19:02:27.8621791Z warning: Solution.lean:906:14: This simp argument is unused:
+2026-12-09T19:02:27.8622200Z   Matrix.mul_smul
+2026-12-09T19:02:27.8622363Z 
+2026-12-09T19:02:27.8622509Z Hint: Omit it from the simp argument list.
+2026-12-09T19:02:27.8622872Z   [apply] simp [uConj, Matrix.smul_mul]
+2026-12-09T19:02:27.8623110Z 
+2026-12-09T19:02:27.8623380Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T19:02:27.8624073Z warning: Solution.lean:906:30: This simp argument is unused:
+2026-12-09T19:02:27.8624473Z   Matrix.smul_mul
+2026-12-09T19:02:27.8624618Z 
+2026-12-09T19:02:27.8624742Z Hint: Omit it from the simp argument list.
+2026-12-09T19:02:27.8625055Z   [apply] simp [uConj, Matrix.mul_smul]
+2026-12-09T19:02:27.8625260Z 
+2026-12-09T19:02:27.8625497Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T19:02:27.8626024Z warning: Solution.lean:933:61: This simp argument is unused:
+2026-12-09T19:02:27.8626437Z   Matrix.diagonal_apply
+2026-12-09T19:02:27.8626620Z 
+2026-12-09T19:02:27.8626762Z Hint: Omit it from the simp argument list.
+2026-12-09T19:02:27.8627296Z   [apply] simp [bathLift, h, h']
+2026-12-09T19:02:27.8627489Z 
+2026-12-09T19:02:27.8627825Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T19:02:27.8644120Z warning: Solution.lean:977:8: This simp argument is unused:
+2026-12-09T19:02:27.8644587Z   one_mul
+2026-12-09T19:02:27.8644740Z 
+2026-12-09T19:02:27.8644892Z Hint: Omit it from the simp argument list.
+2026-12-09T19:02:27.8645477Z   [apply] simp only [uConj, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul, mul_one]
+2026-12-09T19:02:27.8645930Z 
+2026-12-09T19:02:27.8646205Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T19:02:27.8646809Z warning: Solution.lean:1005:16: This simp argument is unused:
+2026-12-09T19:02:27.8647449Z   Matrix.diagonal_apply_ne _ hij
+2026-12-09T19:02:27.8647669Z 
+2026-12-09T19:02:27.8647810Z Hint: Omit it from the simp argument list.
+2026-12-09T19:02:27.8648186Z   [apply] simp [E, D, Matrix.one_apply, hij]
+2026-12-09T19:02:27.8648435Z 
+2026-12-09T19:02:27.8648706Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T19:02:27.8649263Z warning: Solution.lean:1005:47: This simp argument is unused:
+2026-12-09T19:02:27.8649665Z   Matrix.one_apply
+2026-12-09T19:02:27.8649825Z 
+2026-12-09T19:02:27.8649962Z Hint: Omit it from the simp argument list.
+2026-12-09T19:02:27.8650391Z   [apply] simp [E, D, Matrix.diagonal_apply_ne _ hij, hij]
+2026-12-09T19:02:27.8650671Z 
+2026-12-09T19:02:27.8650921Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T19:02:27.8651483Z warning: Solution.lean:1024:75: This simp argument is unused:
+2026-12-09T19:02:27.8651850Z   E
+2026-12-09T19:02:27.8651978Z 
+2026-12-09T19:02:27.8652111Z Hint: Omit it from the simp argument list.
+2026-12-09T19:02:27.8652421Z   [apply] simp
+2026-12-09T19:02:27.8652570Z 
+2026-12-09T19:02:27.8652824Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T19:02:27.8653403Z warning: Solution.lean:1035:45: This simp argument is unused:
+2026-12-09T19:02:27.8653944Z   Matrix.diagonal_apply_ne _ hij
+2026-12-09T19:02:27.8654169Z 
+2026-12-09T19:02:27.8654305Z Hint: Omit it from the simp argument list.
+2026-12-09T19:02:27.8654769Z   [apply] simp [D, P, Matrix.diagonal_mul_diagonal, Matrix.one_apply, hij]
+2026-12-09T19:02:27.8655131Z 
+2026-12-09T19:02:27.8655395Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T19:02:27.8655988Z warning: Solution.lean:1036:8: This simp argument is unused:
+2026-12-09T19:02:27.8656404Z   Matrix.one_apply
+2026-12-09T19:02:27.8656564Z 
+2026-12-09T19:02:27.8656705Z Hint: Omit it from the simp argument list.
+2026-12-09T19:02:27.8657236Z   [apply] simp [D, P, Matrix.diagonal_mul_diagonal, Matrix.diagonal_apply_ne _ hij, hij]
+2026-12-09T19:02:27.8657648Z 
+2026-12-09T19:02:27.8657910Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-09T19:02:27.8658847Z info: Solution.lean:1050:0: 'PhysicsCommons.PC006847.bath_spectral_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T19:02:27.8659764Z warning: Solution.lean:1123:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-09T19:02:27.8660161Z 
+2026-12-09T19:02:27.8660455Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-09T19:02:27.8661170Z warning: Solution.lean:1123:54: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+2026-12-09T19:02:27.8661621Z 
+2026-12-09T19:02:27.8661860Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-09T19:02:27.8662713Z info: Solution.lean:1136:0: 'PhysicsCommons.PC006847.uniform_symmetric_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T19:02:27.8663755Z info: Solution.lean:1145:0: 'wernerHolevoOneBitMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-09T19:02:27.8664553Z Build completed successfully (9048 jobs).
+2026-12-09T19:02:49.3092014Z Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, wernerHolevoOneBitMinimum, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+2026-12-09T19:02:49.3094069Z Running Lean default kernel on solution
+2026-12-09T19:03:23.1262308Z Lean default kernel accepts the solution
+2026-12-09T19:03:23.1262614Z Your solution is okay!
