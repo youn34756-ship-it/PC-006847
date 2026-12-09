@@ -1,6 +1,6 @@
 name = "PC006847"
 version = "0.1.0"
-defaultTargets = ["Partial", "MatrixIdentities"]
+defaultTargets = ["Partial", "MatrixIdentities", "KernelProjection", "TraceEstimate"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,9 @@ name = "Partial"
 
 [[lean_lib]]
 name = "MatrixIdentities"
+
+[[lean_lib]]
+name = "KernelProjection"
+
+[[lean_lib]]
+name = "TraceEstimate"
