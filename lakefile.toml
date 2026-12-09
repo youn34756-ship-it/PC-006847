@@ -1,6 +1,6 @@
 name = "PC006847"
 version = "0.1.0"
-defaultTargets = ["Partial", "MatrixIdentities", "KernelProjection", "TraceEstimate", "DualProjection"]
+defaultTargets = ["Partial", "MatrixIdentities", "KernelProjection", "TraceEstimate", "DualProjection", "BathSpectrum", "FinalProof"]
 
 [[require]]
 name = "mathlib"
@@ -21,3 +21,9 @@ name = "TraceEstimate"
 
 [[lean_lib]]
 name = "DualProjection"
+
+[[lean_lib]]
+name = "BathSpectrum"
+
+[[lean_lib]]
+name = "FinalProof"
