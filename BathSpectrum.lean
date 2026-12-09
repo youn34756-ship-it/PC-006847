@@ -136,7 +136,7 @@ theorem bath_spectral_certificate {m : ℕ} (R : Bath m) (hR : R.PosSemidef)
     change (b j : ℂ)*((1/b j : ℝ):ℂ)=1
     rw [← Complex.ofReal_mul]
     have h : b j*(1/b j)=1 := by field_simp [ne_of_gt (hb j)]
-    simp [h]
+    rw [h, Complex.ofReal_one]
   have hTW : (1-c • R)*W=1 := by
     rw [hB,show W = uConj U F by rfl,← uConj_mul U E F hU,hEF,uConj_one U hU']
   have hT : (bathLift (1-c • R)).PosSemidef := by
