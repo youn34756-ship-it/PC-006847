@@ -63,7 +63,8 @@ theorem exists_kernel_projector {m : ℕ}
     simp [E, Matrix.trace_diagonal, Finset.sum_boole, hJcard]
   have hspec : G = U * L * Uᴴ := by
     change G = U * L * star U
-    simpa only [conjStarAlgAut_apply, U, L, Function.comp_def] using hG.spectral_theorem
+    simpa only [conjStarAlgAut_apply, U, L, Function.comp_def,
+      RCLike.ofReal_eq_complex_ofReal] using hG.spectral_theorem
   let Q := U * E * Uᴴ
   have hQ : Q.IsHermitian := by
     change (U * E * Uᴴ)ᴴ = U * E * Uᴴ
