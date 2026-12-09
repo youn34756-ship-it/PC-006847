@@ -44,9 +44,13 @@ theorem trR_psd_nonneg (T : Matrix n n ℂ) (hT : T.PosSemidef) : 0 ≤ trR T :=
 
 theorem trR_weighted_nonneg (T : Matrix n n ℂ) (hT : T.PosSemidef)
     (X : Matrix p n ℂ) : 0 ≤ trR (T*(Xᴴ*X)) := by
+  classical
   have h := trR_psd_nonneg (X*T*Xᴴ) (hT.mul_mul_conjTranspose_same X)
-  rw [Matrix.mul_assoc,trR_mul_comm X,← Matrix.mul_assoc,Matrix.mul_assoc T] at h
-  exact h
+  calc
+    0 ≤ trR (X*T*Xᴴ) := h
+    _ = trR (X*(T*Xᴴ)) := by rw [Matrix.mul_assoc]
+    _ = trR ((T*Xᴴ)*X) := trR_mul_comm _ _
+    _ = _ := by rw [Matrix.mul_assoc]
 
 /-- The weighted completion of the square, with a genuinely arbitrary bath. -/
 theorem weighted_matrix_square (V Z : Matrix p n ℂ) (K T U : Matrix n n ℂ)
