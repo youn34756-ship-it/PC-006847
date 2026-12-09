@@ -53,6 +53,11 @@ theorem skewPart_orthogonal {m : ℕ} (V : OneBitDilation m) :
   rw [hnorm,hcross]
   ring
 
+private theorem hsumRe {ι : Type*} (s : Finset ι) (f : ι → ℂ) :
+    (∑ i ∈ s, f i).re = ∑ i ∈ s, (f i).re := by
+  change Complex.reLm (∑ i ∈ s, f i) = ∑ i ∈ s, Complex.reLm (f i)
+  exact map_sum Complex.reLm f s
+
 theorem symmetricWeight_complement {m : ℕ} (V : OneBitDilation m) (hm : 0 < m)
     (hV : Vᴴ*V=1) :
     symmetricWeight V = 1-trR ((skewPart V)ᴴ*skewPart V)/(3*(m:ℝ)) := by
@@ -63,10 +68,6 @@ theorem symmetricWeight_complement {m : ℕ} (V : OneBitDilation m) (hm : 0 < m)
     ring
   have hnormEntry (z : ℂ) : (star z * z).re = Complex.normSq z := by
     rw [Complex.star_def, ← Complex.normSq_eq_conj_mul_self, Complex.ofReal_re]
-  have hsumRe {ι : Type*} (s : Finset ι) (f : ι → ℂ) :
-      (∑ i ∈ s, f i).re = ∑ i ∈ s, (f i).re := by
-    change Complex.reLm (∑ i ∈ s, f i) = ∑ i ∈ s, Complex.reLm (f i)
-    exact map_sum Complex.reLm f s
   have hsum : symmetricWeight V = trR (Sᴴ*S)/(3*(m:ℝ)) := by
     unfold symmetricWeight trR
     congr 1
@@ -186,12 +187,10 @@ theorem projection_psd {m : ℕ} (Q : SysBath m) (hQ : Q.IsHermitian)
 
 theorem complement_projection_psd {m : ℕ} (Q : SysBath m) (hQ : Q.IsHermitian)
     (hQ2 : Q*Q=Q) : (1-Q).PosSemidef := by
-  have he : (1-Q)ᴴ*(1-Q) = 1-Q := by
-    rw [Matrix.conjTranspose_sub,Matrix.conjTranspose_one,hQ.eq]
-    calc
-      _ = 1-Q-Q+Q*Q := by noncomm_ring
-      _ = _ := by rw [hQ2]; abel
-  simpa only [he] using Matrix.posSemidef_conjTranspose_mul_self (1-Q)
+  have h := Matrix.posSemidef_conjTranspose_mul_self (1-Q)
+  simp only [Matrix.conjTranspose_sub,Matrix.conjTranspose_one,hQ.eq,
+    Matrix.sub_mul,Matrix.mul_sub,one_mul,mul_one,hQ2,sub_self,sub_zero] at h
+  exact h
 
 theorem bath_bounds {m : ℕ} (Q : SysBath m) (hQ : Q.IsHermitian)
     (hQ2 : Q*Q=Q) : (partialTrace Q).PosSemidef ∧
