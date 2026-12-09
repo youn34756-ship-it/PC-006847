@@ -16,6 +16,27 @@ jobs:
         with:
           auto-config: false
           use-mathlib-cache: true
-          build: true
-      - run: lake env lean Partial.lean
-      - run: lake env lean MatrixIdentities.lean
+          build: false
+          test: false
+          lint: false
+      - name: Compile every proof module
+        run: lake build
+      - name: Assemble and check standalone submission
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          modules = ["Partial", "MatrixIdentities", "TraceEstimate", "KernelProjection", "DualProjection", "BathSpectrum", "FinalProof"]
+          pieces = ["import Mathlib\n"]
+          for name in modules:
+              s = Path(name + ".lean").read_text()
+              pieces.append("\n".join(l for l in s.splitlines() if not l.startswith("import ")))
+          Path("Solution.lean").write_text("\n\n".join(pieces) + "\n")
+          PY
+          lake env lean Solution.lean | tee verification.log
+          ! grep -E 'sorryAx|declaration uses .sorry.|error:' verification.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PC-006847-standalone-solution
+          path: |
+            Solution.lean
+            verification.log
