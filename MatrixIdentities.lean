@@ -1,6 +1,6 @@
 import Mathlib
 
-open scoped BigOperators Matrix
+open scoped BigOperators Matrix ComplexOrder
 
 namespace PhysicsCommons.PC006847.MatrixIdentities
 
@@ -93,7 +93,6 @@ theorem skewPart_blocks (V : Matrix (Fin 3 × b) (Fin 3 × a) ℂ)
       if i = 2 ∧ j = 1 then -blocks V x (0,y) else -blocks V x (1,y) := by
   fin_cases i <;> fin_cases j <;> simp [blocks, skewPart, sysTranspose] <;> ring
 
-/-- The Gram identity at the core of the dimension-independent estimate. -/
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 4096 in
 theorem skew_gram_identity (V : Matrix (Fin 3 × b) (Fin 3 × a) ℂ) :
@@ -199,8 +198,7 @@ variable [DecidableEq a]
 @[simp] theorem partialTrace_bathLift (T : Matrix a a ℂ) :
     partialTrace (bathLift T) = (3 : ℝ) • T := by
   ext i j
-  simp [partialTrace,bathLift,Fin.sum_univ_three]
-  rw [show (3 : ℝ) = 1+1+1 by norm_num, add_smul,add_smul,one_smul]
+  simp [partialTrace,bathLift,Fin.sum_univ_three] <;> ring
 
 @[simp] theorem partialTrace_one :
     partialTrace (1 : Matrix (Fin 3 × a) (Fin 3 × a) ℂ) = (3 : ℝ) • (1 : Matrix a a ℂ) := by
