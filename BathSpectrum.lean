@@ -8,6 +8,11 @@ open PhysicsCommons.PC006847.TraceEstimate
 namespace PhysicsCommons.PC006847
 noncomputable section
 
+private theorem re_sum_pc {ι : Type*} (s : Finset ι) (f : ι → ℂ) :
+    (∑ i ∈ s, f i).re = ∑ i ∈ s, (f i).re := by
+  change Complex.reLm (∑ i ∈ s, f i) = ∑ i ∈ s, Complex.reLm (f i)
+  exact map_sum Complex.reLm f s
+
 /-- Conjugation by a fixed unitary, viewed as a real-linear multiplicative map. -/
 def uConj {m : ℕ} (U : Bath m) (X : Bath m) : Bath m := U*X*Uᴴ
 
@@ -64,7 +69,7 @@ theorem diag_real_hermitian {m : ℕ} (f : Fin m → ℝ) :
 
 theorem diag_real_psd {m : ℕ} (f : Fin m → ℝ) (hf : ∀ j, 0 ≤ f j) :
     (Matrix.diagonal (fun i => (f i : ℂ))).PosSemidef :=
-  Matrix.PosSemidef.diagonal (fun j => by exact_mod_cast hf j)
+  Matrix.PosSemidef.diagonal (fun j => Complex.nonneg_iff.mpr ⟨by simpa using hf j, by simp⟩)
 
 set_option maxHeartbeats 2000000 in
 theorem bath_spectral_certificate {m : ℕ} (R : Bath m) (hR : R.PosSemidef)
@@ -106,7 +111,7 @@ theorem bath_spectral_certificate {m : ℕ} (R : Bath m) (hR : R.PosSemidef)
     simpa [D,Complex.real_smul,Matrix.one_apply,sub_nonneg] using hp
   have hsum : ∑ j, r j = (m:ℝ) := by
     have h := congrArg Complex.re hR.isHermitian.trace_eq_sum_eigenvalues
-    simpa [ht,r,Complex.sum_re] using h.symm
+    simpa [ht,r,re_sum_pc,RCLike.ofReal_eq_complex_ofReal] using h.symm
   let b : Fin m → ℝ := fun j => 1-c*r j
   have hb : ∀ j, 0<b j := by
     intro j
@@ -139,7 +144,7 @@ theorem bath_spectral_certificate {m : ℕ} (R : Bath m) (hR : R.PosSemidef)
     apply Matrix.PosSemidef.mul_mul_conjTranspose_same
     apply Matrix.PosSemidef.diagonal
     intro i
-    exact_mod_cast (hb i.2).le
+    exact Complex.nonneg_iff.mpr ⟨by simpa [E] using (hb i.2).le, by simp [E]⟩
   let P := Matrix.diagonal (fun j : Fin m => ((1-(r j-1)^2/4 : ℝ):ℂ))
   have hP : (3/4 : ℝ) • (1 : Bath m)+(1/2 : ℝ) • D-
         (1/4 : ℝ) • (D*D) = P := by
@@ -158,7 +163,7 @@ theorem bath_spectral_certificate {m : ℕ} (R : Bath m) (hR : R.PosSemidef)
       uConj_one U hU',uConj_mul U D D hU,← hspec]
   refine ⟨r,W,hr,hsum,hT,uConj_hermitian U F (diag_real_hermitian _),hTW,?_⟩
   rw [hP',show W = uConj U F by rfl,← uConj_mul U F P hU,uConj_trace U _ hU]
-  simp only [trR,F,P,Matrix.diagonal_mul_diagonal,Matrix.trace_diagonal,Complex.sum_re,
+  simp only [trR,F,P,Matrix.diagonal_mul_diagonal,Matrix.trace_diagonal,re_sum_pc,
     ← Complex.ofReal_mul,Complex.ofReal_re]
   apply Finset.sum_congr rfl
   intro j _
